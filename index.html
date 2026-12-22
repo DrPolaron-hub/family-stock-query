@@ -5,37 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>yt-quant 量化戰情室｜[Gemini]｜2026-12-22</title>
 <style>
-  body { font-family: "Segoe UI", "Microsoft JhengHei", sans-serif; margin: 0; background: #f5f5f2; color: #222; line-height: 1.45; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 14px 16px 24px; }
-  .card { background: #fff; border: 1px solid #ddd9d0; border-radius: 8px; padding: 14px; margin: 12px 0; }
-  h2 { margin: 0 0 8px; font-size: 18px; color: #2f3a44; }
-  h3 { margin: 0 0 10px; font-size: 15px; color: #2f3a44; }
-  .muted { color: #6b7280; font-size: 12px; }
-  .warn { color: #9a3412; background: #fff7ed; border: 1px solid #fed7aa; padding: 8px 10px; border-radius: 6px; font-size: 13px; margin: 8px 0; }
-  .badge { display: inline-block; border: 1px solid #cfcbc2; background: #f0eee9; border-radius: 999px; padding: 2px 10px; font-size: 12px; margin-right: 6px; }
-  .tag { display: inline-block; background: #e9e7e1; color: #2f3a44; border-radius: 4px; padding: 1px 5px; font-size: 11px; }
+  :root {
+    --bg: #0f172a; --card: #1e293b; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8; --hover: #263449;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", "Microsoft JhengHei", sans-serif; margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 16px 16px 28px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 14px 0; }
+  h2 { margin: 0 0 8px; font-size: 19px; color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  h3 { margin: 0 0 10px; font-size: 15px; color: var(--text); }
+  .muted { color: var(--muted); font-size: 12px; }
+  .cname { color: #cbd5e1; font-weight: 500; margin-right: 4px; }
+  .warn { color: #fde68a; background: rgba(180, 83, 9, 0.22); border: 1px solid rgba(245, 158, 11, 0.38); padding: 9px 12px; border-radius: 8px; font-size: 13px; margin: 10px 0 2px; }
+  .badge { display: inline-block; border: 1px solid var(--border); background: #0f172a; color: #e2e8f0; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 500; }
+  .tag { display: inline-block; border-radius: 999px; padding: 1px 7px; font-size: 11px; font-weight: 600; }
+  .tag-stock { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.28); }
+  .tag-etf { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.28); }
   .controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-  input[type="search"], button { font: inherit; font-size: 13px; padding: 5px 10px; border: 1px solid #c9c5bb; border-radius: 6px; background: #fff; cursor: pointer; }
-  button.on { background: #2f3a44; color: #fff; border-color: #2f3a44; }
+  input[type="search"], button { font: inherit; font-size: 13px; padding: 6px 11px; border: 1px solid var(--border); border-radius: 7px; background: #0f172a; color: var(--text); cursor: pointer; }
+  input[type="search"]::placeholder { color: var(--muted); }
+  button:hover { border-color: var(--accent); }
+  button.on { background: rgba(56, 189, 248, 0.18); color: #e0f2fe; border-color: var(--accent); }
   .tw { overflow-x: auto; }
   table { border-collapse: collapse; width: 100%; font-size: 13px; }
-  th, td { border: 1px solid #d8d4cb; padding: 6px 8px; text-align: left; vertical-align: top; }
-  th { background: #f0eee9; white-space: nowrap; }
+  th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: rgba(15, 23, 42, 0.65); color: var(--muted); font-weight: 600; white-space: nowrap; }
+  tbody tr:hover { background: var(--hover); }
   td.num, th.num { text-align: right; white-space: nowrap; }
+  @media (max-width: 640px) {
+    .wrap { padding: 10px 10px 22px; }
+    .card { padding: 12px; }
+    table { font-size: 12px; }
+    th, td { padding: 7px 7px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="card">
     <h2>yt-quant 量化戰情室 <span class="badge">製作 AI：[Gemini]</span> <span class="badge">基準日：2026-12-22</span></h2>
-    <p class="muted">更新時間：2026-12-22 23:37 UTC ｜ 宏觀資金潮汐：<b>48.72 / 100（Neutral）</b>｜DXY 48.56 / US10Y 49.07 / 銅金比 64.00 / BTC 33.26</p>
+    <p class="muted">更新時間：2026-12-22 23:41 UTC ｜ 宏觀資金潮汐：<b>48.72 / 100（Neutral）</b>｜DXY 48.56 / US10Y 49.07 / 銅金比 64.00 / BTC 33.26</p>
     <div class="warn">⚠ 提醒：<b>已套用還原權息與分割因子（Total Return Adjusted）</b>；<b>ZINIO 題材標籤權重固定為 0%（純唯讀觀察）</b>；本頁僅供家人研究參考，不構成投資建議，亦無自動下單功能。</div>
   </div>
 
   <div class="card">
     <h3>15 檔核心股池狀態表（技術三大支柱 ＋ PIT 基本面 ＋ 台股成本基準）</h3>
     <div class="controls">
-      <input type="search" id="q" placeholder="搜尋代號..." oninput="flt()" />
+      <input type="search" id="q" placeholder="搜尋代號或股名..." oninput="flt()" />
       <button class="on" data-t="all" onclick="setT('all', this)">全部</button>
       <button data-t="stock" onclick="setT('stock', this)">股票</button>
       <button data-t="etf" onclick="setT('etf', this)">ETF</button>
@@ -45,7 +63,7 @@
         <thead>
           <tr><th>標的</th><th class="num">收盤價</th><th>趨勢模板 / VCP</th><th>支撐壓力</th><th>PIT 月營收</th><th>PIT 季財報</th><th class="num">來回成本</th></tr>
         </thead>
-        <tbody><tr data-type='stock' data-sym='2330'><td><b>2330</b> <span class='tag'>股票</span></td><td class='num'>2145.00</td><td>4/6 / VCP:未收縮</td><td>壓 2350.00 / 撐 1960.00</td><td>2026-11｜5619.07 億</td><td>2026Q3｜EPS 29.43</td><td class='num'>48.0 bps</td></tr><tr data-type='etf' data-sym='0050'><td><b>0050</b> <span class='tag'>ETF</span></td><td class='num'>90.45</td><td>4/6 / VCP:未收縮</td><td>壓 100.20 / 撐 82.05</td><td>N/A（ETF）</td><td>N/A（ETF）</td><td class='num'>28.0 bps</td></tr><tr data-type='stock' data-sym='2454'><td><b>2454</b> <span class='tag'>股票</span></td><td class='num'>3730.00</td><td>3/6 / VCP:未收縮</td><td>壓 4300.00 / 撐 3165.00</td><td>2026-11｜715.05 億</td><td>2026Q3｜EPS 17.50</td><td class='num'>48.0 bps</td></tr><tr data-type='stock' data-sym='2317'><td><b>2317</b> <span class='tag'>股票</span></td><td class='num'>225.50</td><td>1/6 / VCP:未收縮</td><td>壓 235.00 / 撐 201.00</td><td>2026-11｜12607.97 億</td><td>2026Q3｜EPS 5.51</td><td class='num'>48.0 bps</td></tr><tr data-type='stock' data-sym='2382'><td><b>2382</b> <span class='tag'>股票</span></td><td class='num'>286.50</td><td>1/6 / VCP:未收縮</td><td>壓 273.00 / 撐 253.50</td><td>2026-11｜3702.44 億</td><td>2026Q3｜EPS 7.08</td><td class='num'>48.0 bps</td></tr><tr data-type='stock' data-sym='2308'><td><b>2308</b> <span class='tag'>股票</span></td><td class='num'>1060.00</td><td>0/6 / VCP:未收縮</td><td>壓 1305.00 / 撐 870.00</td><td>2026-11｜719.59 億</td><td>2026Q3｜EPS 9.04</td><td class='num'>48.0 bps</td></tr><tr data-type='stock' data-sym='3711'><td><b>3711</b> <span class='tag'>股票</span></td><td class='num'>530.00</td><td>3/6 / VCP:未收縮</td><td>壓 619.00 / 撐 446.00</td><td>2026-11｜950.30 億</td><td>2026Q3｜EPS 6.13</td><td class='num'>48.0 bps</td></tr><tr data-type='stock' data-sym='2881'><td><b>2881</b> <span class='tag'>股票</span></td><td class='num'>128.00</td><td>5/6 / VCP:未收縮</td><td>壓 144.00 / 撐 113.00</td><td>2026-11｜147.01 億</td><td>2026Q3｜EPS 2.13</td><td class='num'>48.0 bps</td></tr><tr data-type='stock' data-sym='2882'><td><b>2882</b> <span class='tag'>股票</span></td><td class='num'>95.90</td><td>5/6 / VCP:未收縮</td><td>壓 97.40 / 撐 85.90</td><td>2026-11｜153.42 億</td><td>2026Q3｜EPS 1.99</td><td class='num'>48.0 bps</td></tr><tr data-type='stock' data-sym='2891'><td><b>2891</b> <span class='tag'>股票</span></td><td class='num'>55.10</td><td>3/6 / VCP:未收縮</td><td>壓 70.50 / 撐 50.60</td><td>2026-11｜163.81 億</td><td>2026Q3｜EPS 1.22</td><td class='num'>48.0 bps</td></tr><tr data-type='stock' data-sym='2603'><td><b>2603</b> <span class='tag'>股票</span></td><td class='num'>259.50</td><td>6/6 / VCP:未收縮</td><td>壓 271.00 / 撐 233.00</td><td>2026-11｜507.25 億</td><td>2026Q3｜EPS 21.53</td><td class='num'>48.0 bps</td></tr><tr data-type='stock' data-sym='1216'><td><b>1216</b> <span class='tag'>股票</span></td><td class='num'>77.20</td><td>5/6 / VCP:未收縮</td><td>壓 79.60 / 撐 75.20</td><td>2026-11｜544.46 億</td><td>2026Q3｜EPS 1.14</td><td class='num'>48.0 bps</td></tr><tr data-type='etf' data-sym='0056'><td><b>0056</b> <span class='tag'>ETF</span></td><td class='num'>45.23</td><td>3/6 / VCP:未收縮</td><td>壓 49.68 / 撐 41.44</td><td>N/A（ETF）</td><td>N/A（ETF）</td><td class='num'>28.0 bps</td></tr><tr data-type='etf' data-sym='00878'><td><b>00878</b> <span class='tag'>ETF</span></td><td class='num'>27.97</td><td>4/6 / VCP:未收縮</td><td>壓 30.47 / 撐 25.90</td><td>N/A（ETF）</td><td>N/A（ETF）</td><td class='num'>28.0 bps</td></tr><tr data-type='etf' data-sym='006208'><td><b>006208</b> <span class='tag'>ETF</span></td><td class='num'>203.55</td><td>4/6 / VCP:未收縮</td><td>壓 225.50 / 撐 184.70</td><td>N/A（ETF）</td><td>N/A（ETF）</td><td class='num'>28.0 bps</td></tr></tbody>
+        <tbody><tr data-type='stock' data-sym='2330 台積電'><td><b>2330</b> <span class='cname'>台積電</span> <span class='tag tag-stock'>股票</span></td><td class='num'>2145.00</td><td>4/6 / VCP:未收縮</td><td>壓 2350.00 / 撐 1960.00</td><td>2026-11｜5619.07 億</td><td>2026Q3｜EPS 29.43</td><td class='num'>48.0 bps</td></tr><tr data-type='etf' data-sym='0050 元大50'><td><b>0050</b> <span class='cname'>元大50</span> <span class='tag tag-etf'>ETF</span></td><td class='num'>90.45</td><td>4/6 / VCP:未收縮</td><td>壓 100.20 / 撐 82.05</td><td>N/A（ETF）</td><td>N/A（ETF）</td><td class='num'>28.0 bps</td></tr><tr data-type='stock' data-sym='2454 聯發科'><td><b>2454</b> <span class='cname'>聯發科</span> <span class='tag tag-stock'>股票</span></td><td class='num'>3730.00</td><td>3/6 / VCP:未收縮</td><td>壓 4300.00 / 撐 3165.00</td><td>2026-11｜715.05 億</td><td>2026Q3｜EPS 17.50</td><td class='num'>48.0 bps</td></tr><tr data-type='stock' data-sym='2317 鴻海'><td><b>2317</b> <span class='cname'>鴻海</span> <span class='tag tag-stock'>股票</span></td><td class='num'>225.50</td><td>1/6 / VCP:未收縮</td><td>壓 235.00 / 撐 201.00</td><td>2026-11｜12607.97 億</td><td>2026Q3｜EPS 5.51</td><td class='num'>48.0 bps</td></tr><tr data-type='stock' data-sym='2382 廣達'><td><b>2382</b> <span class='cname'>廣達</span> <span class='tag tag-stock'>股票</span></td><td class='num'>286.50</td><td>1/6 / VCP:未收縮</td><td>壓 273.00 / 撐 253.50</td><td>2026-11｜3702.44 億</td><td>2026Q3｜EPS 7.08</td><td class='num'>48.0 bps</td></tr><tr data-type='stock' data-sym='2308 台達電'><td><b>2308</b> <span class='cname'>台達電</span> <span class='tag tag-stock'>股票</span></td><td class='num'>1060.00</td><td>0/6 / VCP:未收縮</td><td>壓 1305.00 / 撐 870.00</td><td>2026-11｜719.59 億</td><td>2026Q3｜EPS 9.04</td><td class='num'>48.0 bps</td></tr><tr data-type='stock' data-sym='3711 日月光'><td><b>3711</b> <span class='cname'>日月光</span> <span class='tag tag-stock'>股票</span></td><td class='num'>530.00</td><td>3/6 / VCP:未收縮</td><td>壓 619.00 / 撐 446.00</td><td>2026-11｜950.30 億</td><td>2026Q3｜EPS 6.13</td><td class='num'>48.0 bps</td></tr><tr data-type='stock' data-sym='2881 富邦金'><td><b>2881</b> <span class='cname'>富邦金</span> <span class='tag tag-stock'>股票</span></td><td class='num'>128.00</td><td>5/6 / VCP:未收縮</td><td>壓 144.00 / 撐 113.00</td><td>2026-11｜147.01 億</td><td>2026Q3｜EPS 2.13</td><td class='num'>48.0 bps</td></tr><tr data-type='stock' data-sym='2882 國泰金'><td><b>2882</b> <span class='cname'>國泰金</span> <span class='tag tag-stock'>股票</span></td><td class='num'>95.90</td><td>5/6 / VCP:未收縮</td><td>壓 97.40 / 撐 85.90</td><td>2026-11｜153.42 億</td><td>2026Q3｜EPS 1.99</td><td class='num'>48.0 bps</td></tr><tr data-type='stock' data-sym='2891 中信金'><td><b>2891</b> <span class='cname'>中信金</span> <span class='tag tag-stock'>股票</span></td><td class='num'>55.10</td><td>3/6 / VCP:未收縮</td><td>壓 70.50 / 撐 50.60</td><td>2026-11｜163.81 億</td><td>2026Q3｜EPS 1.22</td><td class='num'>48.0 bps</td></tr><tr data-type='stock' data-sym='2603 長榮'><td><b>2603</b> <span class='cname'>長榮</span> <span class='tag tag-stock'>股票</span></td><td class='num'>259.50</td><td>6/6 / VCP:未收縮</td><td>壓 271.00 / 撐 233.00</td><td>2026-11｜507.25 億</td><td>2026Q3｜EPS 21.53</td><td class='num'>48.0 bps</td></tr><tr data-type='stock' data-sym='1216 統一'><td><b>1216</b> <span class='cname'>統一</span> <span class='tag tag-stock'>股票</span></td><td class='num'>77.20</td><td>5/6 / VCP:未收縮</td><td>壓 79.60 / 撐 75.20</td><td>2026-11｜544.46 億</td><td>2026Q3｜EPS 1.14</td><td class='num'>48.0 bps</td></tr><tr data-type='etf' data-sym='0056 高股息'><td><b>0056</b> <span class='cname'>高股息</span> <span class='tag tag-etf'>ETF</span></td><td class='num'>45.23</td><td>3/6 / VCP:未收縮</td><td>壓 49.68 / 撐 41.44</td><td>N/A（ETF）</td><td>N/A（ETF）</td><td class='num'>28.0 bps</td></tr><tr data-type='etf' data-sym='00878 國泰永續'><td><b>00878</b> <span class='cname'>國泰永續</span> <span class='tag tag-etf'>ETF</span></td><td class='num'>27.97</td><td>4/6 / VCP:未收縮</td><td>壓 30.47 / 撐 25.90</td><td>N/A（ETF）</td><td>N/A（ETF）</td><td class='num'>28.0 bps</td></tr><tr data-type='etf' data-sym='006208 富邦50'><td><b>006208</b> <span class='cname'>富邦50</span> <span class='tag tag-etf'>ETF</span></td><td class='num'>203.55</td><td>4/6 / VCP:未收縮</td><td>壓 225.50 / 撐 184.70</td><td>N/A（ETF）</td><td>N/A（ETF）</td><td class='num'>28.0 bps</td></tr></tbody>
       </table>
     </div>
   </div>
