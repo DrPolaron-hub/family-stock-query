@@ -64,13 +64,14 @@
 <div class="wrap">
   <div class="card">
     <h2>yt-quant 量化戰情室 <span class="badge">製作 AI：[Gemini]</span> <span class="badge">基準日：2026-12-22</span></h2>
-    <p class="muted">更新時間：2026-12-23 09:01 UTC ｜ 宏觀資金潮汐：<b>48.72 / 100（Neutral）</b>｜DXY 48.56 / US10Y 49.07 / 銅金比 64.00 / BTC 33.26</p>
+    <p class="muted">更新時間：2026-12-23 09:04 UTC ｜ 宏觀資金潮汐：<b>48.72 / 100（Neutral）</b>｜DXY 48.56 / US10Y 49.07 / 銅金比 64.00 / BTC 33.26</p>
     <div class="warn">⚠ 提醒：<b>已套用還原權息與分割因子（Total Return Adjusted）</b>；<b>ZINIO 權重固定 0%</b>（純唯讀觀察）；本頁僅供研究參考，不構成投資建議，亦無自動下單功能。</div>
   </div>
   <nav class="tab-bar" role="tablist">
     <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview', this)">全貌概況</button>
     <button class="tab-btn" data-tab="horizons" onclick="switchTab('horizons', this)">週期分類建議</button>
     <button class="tab-btn" data-tab="macro" onclick="switchTab('macro', this)">總經與資金流向</button>
+    <button class="tab-btn" data-tab="arch" onclick="switchTab('arch', this)">系統架構與版本</button>
   </nav>
   <div id="tab-overview" class="tab-panel active">
 
@@ -221,6 +222,47 @@
   <div class="card">
     <h3>商品間資金輪動（Cross-Commodity）</h3>
     <div class="tw"><table><thead><tr><th>資產 / 指標</th><th class="num">目前數值</th><th>目前資金流向</th><th>半年後推演流向</th><th>關鍵觀察條件</th></tr></thead><tbody><tr><td><b>黃金 (Gold)</b><div class='muted'>避險情緒</div></td><td class='num'>3611.00 USD/oz</td><td><span class='tag tag-risk'>偏空流出</span></td><td>築底修復／中性觀望</td><td class='muted'>避險與央行購金支撐下檔；若景氣轉強則資金部分分流工業金屬</td></tr><tr><td><b>銅 (Copper)</b><div class='muted'>工業需求</div></td><td class='num'>5.45 USD/lb</td><td><span class='tag tag-etf'>偏多流入</span></td><td>維持偏多（留意過熱拉回）</td><td class='muted'>反映 AI 基建與製造業補庫存力道，守穩高檔利多週期股</td></tr><tr><td><b>銅金比 (Cu/Au ×1000)</b><div class='muted'>景氣領先訊號</div></td><td class='num'>1.51</td><td><span class='tag tag-etf'>偏多流入</span></td><td>維持偏多（留意過熱拉回）</td><td class='muted'>銅金比上揚代表資金從避險轉向景氣擴張與風險資產</td></tr><tr><td><b>原油 (WTI)</b><div class='muted'>通膨壓力</div></td><td class='num'>82.18 USD/bbl</td><td><span class='tag tag-etf'>偏多流入</span></td><td>通膨壓力觀察（高檔震盪）</td><td class='muted'>油價突破 85 恐推升通膨預期與長債殖利率</td></tr><tr><td><b>比特幣 (BTC)</b><div class='muted'>全球風險流動性</div></td><td class='num'>45471.00 USD</td><td><span class='tag tag-risk'>偏空流出</span></td><td>築底修復／中性觀望</td><td class='muted'>流動性高貝他指標，若回穩 60 分以上代表風險偏好全面復甦</td></tr></tbody></table></div>
+  </div>
+</div>
+  <div id="tab-arch" class="tab-panel">
+  <div class="card">
+    <h3>1. 整體資料流架構（製作 AI：[Gemini]）</h3>
+    <div class="grid-2" style="margin:6px 0 0;">
+      <div class="card" style="margin:0;">
+        <b>① 資料擷取與清洗層</b>
+        <div class="muted" style="margin-top:4px;">落實 PIT（Point-in-Time）原則，區分交易日、法定公告日與盤後可用時間，杜絕前視偏差。</div>
+      </div>
+      <div class="card" style="margin:0;">
+        <b>② 因子與回測運算層</b>
+        <div class="muted" style="margin-top:4px;">統一採用 adjusted_total_return 還原價、台股成本 47.98 / 27.98 bps、chip_10 權重與 MA200 50% 風控。</div>
+      </div>
+      <div class="card" style="margin:0;">
+        <b>③ 平日 07:30 排程與模擬單帳本層</b>
+        <div class="muted" style="margin-top:4px;">每個交易日晨間自動更新指標、週期建議、總經流向、大盤預測、主力痕跡並冪等寫入模擬單帳本。</div>
+      </div>
+      <div class="card" style="margin:0;">
+        <b>④ 脫敏發布層（GitHub Pages）</b>
+        <div class="muted" style="margin-top:4px;">發布前自動執行安全掃描（無本機路徑、無異常空值或無窮值、無憑證資訊），僅供研究參考非投資建議。</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>2. 各層資料來源對照表</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>資料層</th><th>來源 / 口徑</th><th>說明與限制</th></tr></thead>
+        <tbody><tr><td><b>價格與還原權息</b></td><td>Yahoo Finance adjclose</td><td class='muted'>15 檔核心股池 10 年 Total Return 還原價，消除 0050 分割斷層</td></tr><tr><td><b>基本面 PIT</b></td><td>月營收 / EPS 公告日庫</td><td class='muted'>嚴守 knowledge_date &lt;= 基準日，零前視偏差</td></tr><tr><td><b>籌碼面</b></td><td>FinMind 三大法人與融資融券</td><td class='muted'>自然人主力暫以融資融券＋價量集中度代理，尚未接入券商分點／集保明細</td></tr><tr><td><b>總經與商品</b></td><td>DXY / US10Y / 銅金比 / WTI / BTC</td><td class='muted'>計算跨資產流動性分數與 6 個月資金流向推演</td></tr><tr><td><b>質化題材觀察</b></td><td>ZINIO 先探投資週刊</td><td class='muted'>權重固定 0%，分為總經／地緣／類股／個股四類純質化觀察</td></tr><tr><td><b>模擬單帳本</b></td><td>paper_signals 冪等追蹤</td><td class='muted'>每日記錄 Top 5 目標與 MA200 燈號，向前追蹤 T+20 績效</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <h3>3. 版本演進文字記錄（Changelog）</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>版本標籤</th><th>核心里程碑說明</th></tr></thead>
+        <tbody><tr><td><b>v0.6.1-adjusted-prices</b></td><td>修復還原權息與分割因子，重算 10 年多因子回測基準</td></tr><tr><td><b>v0.7.0-walkforward-risk</b></td><td>新增 IS/OOS 切分驗證、MA200 降倉風控與目標勝率／獲利率分析</td></tr><tr><td><b>v0.8.0-chip-factors</b></td><td>回補 15 檔三大法人與融資融券籌碼資料，建置三維度回測與月換手率</td></tr><tr><td><b>v0.8.1-weight-sweep-and-ledger</b></td><td>完成 0%～30% 籌碼權重網格掃描（選出 chip_10）與冪等模擬單帳本</td></tr><tr><td><b>v0.9.0-war-room-panel</b></td><td>戰情版新增 MA200 燈號、今日 Top 5 建議目標與模擬單向前追蹤卡片</td></tr><tr><td><b>v1.0.0-war-room-tabs</b></td><td>升級為三分頁架構（全貌概況／週期分類建議／總經與資金流向）</td></tr><tr><td><b>v1.0.1-market-forecast</b></td><td>新增大盤（0050 Proxy）條件式狀態判讀與 T+1/T+5/T+20/T+60 歷史勝率</td></tr><tr><td><b>v1.0.2-zinio-4cat</b></td><td>將 ZINIO 0% 權重觀察結構化分類為總經、地緣、類股、個股四張卡片</td></tr><tr><td><b>v1.1.0-smart-money-footprints</b></td><td>新增異常新聞日濾網（T+0~T+2 冷卻）與純淨日主力操作痕跡偵測</td></tr><tr><td><b>v1.1.1-arch-doc-tab</b></td><td>新增第 4 分頁「系統架構與版本」，集中呈現資料流、來源與版本紀錄</td></tr></tbody>
+      </table>
+    </div>
   </div>
 </div>
 </div>
