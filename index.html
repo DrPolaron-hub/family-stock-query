@@ -47,6 +47,7 @@
   .regime-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
   .regime-title { font-size: 22px; font-weight: 700; margin-top: 2px; }
   .regime-meta { margin-top: 8px; font-size: 13px; color: #cbd5e1; }
+  .intercept-bar { margin-top: 10px; padding: 8px 11px; border-radius: 7px; font-size: 12px; color: #cbd5e1; background: rgba(15, 23, 42, 0.72); border: 1px solid var(--border); }
   .weight-badge { border-color: rgba(56,189,248,.45); color: #7dd3fc; background: rgba(56,189,248,.12); }
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin: 14px 0; }
   .stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
@@ -64,7 +65,7 @@
 <div class="wrap">
   <div class="card">
     <h2>yt-quant 量化戰情室 <span class="badge">製作 AI：[Gemini]</span> <span class="badge">基準日：2026-12-22</span></h2>
-    <p class="muted">更新時間：2026-12-23 09:07 UTC ｜ 宏觀資金潮汐：<b>48.72 / 100（Neutral）</b>｜DXY 48.56 / US10Y 49.07 / 銅金比 64.00 / BTC 33.26</p>
+    <p class="muted">更新時間：2026-12-23 13:46 UTC ｜ 宏觀資金潮汐：<b>48.72 / 100（Neutral）</b>｜DXY 48.56 / US10Y 49.07 / 銅金比 64.00 / BTC 33.26</p>
     <div class="warn">⚠ 提醒：<b>已套用還原權息與分割因子（Total Return Adjusted）</b>；<b>ZINIO 權重固定 0%</b>（純唯讀觀察）；本頁僅供研究參考，不構成投資建議，亦無自動下單功能。</div>
   </div>
   <nav class="tab-bar" role="tablist">
@@ -78,48 +79,51 @@
   <div class="card regime-card regime-off">
     <div class="regime-top">
       <div>
-        <div class="muted">戰情版｜MA200 風控燈號（訊號日：2026-12-22）</div>
+        <div class="muted">戰情版｜MA200 風控燈號（訊號日：2026-12-22｜Shadow Mode 雙軌並跑）</div>
         <div class="regime-title">RISK_OFF｜建議曝險 50%</div>
       </div>
       <div class="badge weight-badge">推薦權重：chip_10 (技術45% / PIT45% / 籌碼10%)</div>
     </div>
-    <div class="regime-meta">0050 收盤：<b>90.00</b> ｜ MA200 基準：<b>97.65</b> ｜ ZINIO 題材權重：<b>0%</b></div>
+    <div class="regime-meta">0050 收盤：<b>90.00</b> ｜ MA200 基準：<b>97.65</b> ｜ 主推策略：<b>chip_10_veto_cooldown_combo</b> ｜ ZINIO 題材權重：<b>0%</b></div>
   </div>
 
   <div class="card">
-    <h3>今日 Top 5 建議目標與目標權重表（chip_10 (技術45% / PIT45% / 籌碼10%)）</h3>
+    <h3>今日 Top 5 建議目標與目標權重表（主推：chip_10_veto_cooldown_combo｜v1.2.0 雙合體）</h3>
     <div class="tw">
       <table>
         <thead>
           <tr><th class="num">#</th><th>標的</th><th class="num">參考收盤</th><th class="num">綜合分</th><th class="num">技術 / PIT / 籌碼 Rank</th><th>動作建議</th><th class="num">目標權重</th></tr>
         </thead>
-        <tbody><tr><td class='num'>1</td><td><b>2603</b> <span class='cname'>長榮</span> <span class='tag tag-stock'>股票</span></td><td class='num'>259.50</td><td class='num'><b>0.8483</b></td><td class='num'>1.00 / 0.73 / 0.71</td><td>REDUCED_EXPOSURE_50%</td><td class='num'><b>10.00%</b></td></tr><tr><td class='num'>2</td><td><b>2881</b> <span class='cname'>富邦金</span> <span class='tag tag-stock'>股票</span></td><td class='num'>128.00</td><td class='num'><b>0.8055</b></td><td class='num'>0.87 / 0.82 / 0.47</td><td>REDUCED_EXPOSURE_50%</td><td class='num'><b>10.00%</b></td></tr><tr><td class='num'>3</td><td><b>2330</b> <span class='cname'>台積電</span> <span class='tag tag-stock'>股票</span></td><td class='num'>2145.00</td><td class='num'><b>0.7168</b></td><td class='num'>0.63 / 0.91 / 0.23</td><td>REDUCED_EXPOSURE_50%</td><td class='num'><b>10.00%</b></td></tr><tr><td class='num'>4</td><td><b>2454</b> <span class='cname'>聯發科</span> <span class='tag tag-stock'>股票</span></td><td class='num'>3730.00</td><td class='num'><b>0.6900</b></td><td class='num'>0.37 / 1.00 / 0.75</td><td>REDUCED_EXPOSURE_50%</td><td class='num'><b>10.00%</b></td></tr><tr><td class='num'>5</td><td><b>00878</b> <span class='cname'>國泰永續</span> <span class='tag tag-etf'>ETF</span></td><td class='num'>27.97</td><td class='num'><b>0.5640</b></td><td class='num'>0.63 / 0.50 / 0.54</td><td>REDUCED_EXPOSURE_50%</td><td class='num'><b>10.00%</b></td></tr></tbody>
+        <tbody><tr><td class='num'>1</td><td><b>2603</b> <span class='cname'>長榮</span> <span class='tag tag-stock'>股票</span></td><td class='num'>259.50</td><td class='num'><b>0.8483</b></td><td class='num'>1.00 / 0.73 / 0.71</td><td>REDUCED_EXPOSURE_50%</td><td class='num'><b>12.50%</b></td></tr><tr><td class='num'>2</td><td><b>2881</b> <span class='cname'>富邦金</span> <span class='tag tag-stock'>股票</span></td><td class='num'>128.00</td><td class='num'><b>0.8055</b></td><td class='num'>0.87 / 0.82 / 0.47</td><td>REDUCED_EXPOSURE_50%</td><td class='num'><b>12.50%</b></td></tr><tr><td class='num'>3</td><td><b>00878</b> <span class='cname'>國泰永續</span> <span class='tag tag-etf'>ETF</span></td><td class='num'>27.97</td><td class='num'><b>0.5640</b></td><td class='num'>0.63 / 0.50 / 0.54</td><td>REDUCED_EXPOSURE_50%</td><td class='num'><b>12.50%</b></td></tr><tr><td class='num'>4</td><td><b>0056</b> <span class='cname'>高股息</span> <span class='tag tag-etf'>ETF</span></td><td class='num'>45.23</td><td class='num'><b>0.4147</b></td><td class='num'>0.37 / 0.50 / 0.25</td><td>REDUCED_EXPOSURE_50%</td><td class='num'><b>12.50%</b></td></tr></tbody>
       </table>
     </div>
+    <div class='intercept-bar'><b>雙合體當日攔截：</b>veto 排除出貨警訊：<b>1216 統一</b> ｜ cooldown 冷卻期暫緩：<b>2330 台積電、2454 聯發科、0050 元大50、006208 富邦50、3711 日月光、2882 國泰金、2382 廣達、2317 鴻海、2308 台達電、2891 中信金</b></div>
   </div>
 
   <div class="grid-2">
     <div class="card" style="margin:0;">
-      <h3>歷史回測基準（chip_10｜T+20, +10%/-7%）</h3>
+      <h3>主推軌：chip_10_veto_cooldown_combo <span class="badge tag-etf">Shadow Primary</span></h3>
       <div class="stat-grid">
-        <div><span class="muted">T+20 勝率</span><div class="stat-v">55.08%</div></div>
-        <div><span class="muted">停損率</span><div class="stat-v">17.63%</div></div>
-        <div><span class="muted">單筆期望報酬</span><div class="stat-v">+1.092%</div></div>
-        <div><span class="muted">FULL Sharpe</span><div class="stat-v">1.277</div></div>
-        <div><span class="muted">FULL MDD</span><div class="stat-v">-25.73%</div></div>
-        <div><span class="muted">OOS Sharpe</span><div class="stat-v">1.954</div></div>
+        <div><span class="muted">FULL Sharpe</span><div class="stat-v">1.449</div></div>
+        <div><span class="muted">OOS Sharpe</span><div class="stat-v">2.083</div></div>
+        <div><span class="muted">FULL MDD</span><div class="stat-v">-25.64%</div></div>
+        <div><span class="muted">月換手率</span><div class="stat-v">43.61%</div></div>
+        <div><span class="muted">T+20 勝率</span><div class="stat-v">57.05%</div></div>
+        <div><span class="muted">期望報酬</span><div class="stat-v">+1.232%</div></div>
       </div>
+      <div class="muted" style="margin-top:8px;">向前追蹤：<b>1</b> 天 / <b>4</b> 筆 ｜ 已結算 <b>0</b> / 未結算 <b>4</b> ｜ 向前勝率 <b>N/A</b> ｜ 均報酬 <b>N/A</b></div>
     </div>
     <div class="card" style="margin:0;">
-      <h3>模擬單帳本向前追蹤（Forward T+20）</h3>
+      <h3>對照軌：chip_10_base <span class="badge">Shadow Baseline</span></h3>
       <div class="stat-grid">
-        <div><span class="muted">已紀錄天數</span><div class="stat-v">1 天</div></div>
-        <div><span class="muted">總建議筆數</span><div class="stat-v">5 筆</div></div>
-        <div><span class="muted">已結算 / 未結算</span><div class="stat-v">0 / 5</div></div>
-        <div><span class="muted">向前勝率</span><div class="stat-v">N/A</div></div>
-        <div><span class="muted">向前平均報酬</span><div class="stat-v">N/A</div></div>
-        <div><span class="muted">風控規則</span><div class="stat-v" style="font-size:14px;">MA200 50%</div></div>
+        <div><span class="muted">FULL Sharpe</span><div class="stat-v">1.277</div></div>
+        <div><span class="muted">OOS Sharpe</span><div class="stat-v">1.954</div></div>
+        <div><span class="muted">FULL MDD</span><div class="stat-v">-25.73%</div></div>
+        <div><span class="muted">月換手率</span><div class="stat-v">44.12%</div></div>
+        <div><span class="muted">T+20 勝率</span><div class="stat-v">55.08%</div></div>
+        <div><span class="muted">期望報酬</span><div class="stat-v">+1.092%</div></div>
       </div>
+      <div class="muted" style="margin-top:8px;">向前追蹤：<b>1</b> 天 / <b>5</b> 筆 ｜ 已結算 <b>0</b> / 未結算 <b>5</b> ｜ 向前勝率 <b>N/A</b> ｜ 均報酬 <b>N/A</b></div>
     </div>
   </div>
 
@@ -254,7 +258,7 @@
     <div class="tw">
       <table>
         <thead><tr><th>資料層</th><th>來源 / 口徑</th><th>說明與限制</th></tr></thead>
-        <tbody><tr><td><b>價格與還原權息</b></td><td>Yahoo Finance adjclose</td><td class='muted'>15 檔核心股池 10 年 Total Return 還原價，消除 0050 分割斷層</td></tr><tr><td><b>基本面 PIT</b></td><td>月營收 / EPS 公告日庫</td><td class='muted'>嚴守 knowledge_date &lt;= 基準日，零前視偏差</td></tr><tr><td><b>籌碼面</b></td><td>FinMind 三大法人與融資融券</td><td class='muted'>自然人主力暫以融資融券＋價量集中度代理，尚未接入券商分點／集保明細</td></tr><tr><td><b>總經與商品</b></td><td>DXY / US10Y / 銅金比 / WTI / BTC</td><td class='muted'>計算跨資產流動性分數與 6 個月資金流向推演</td></tr><tr><td><b>質化題材觀察</b></td><td>ZINIO 先探投資週刊</td><td class='muted'>權重固定 0%，分為總經／地緣／類股／個股四類純質化觀察</td></tr><tr><td><b>模擬單帳本</b></td><td>paper_signals 冪等追蹤</td><td class='muted'>每日記錄 Top 5 目標與 MA200 燈號，向前追蹤 T+20 績效</td></tr></tbody>
+        <tbody><tr><td><b>價格與還原權息</b></td><td>Yahoo Finance adjclose</td><td class='muted'>15 檔核心股池 10 年 Total Return 還原價，消除 0050 分割斷層</td></tr><tr><td><b>基本面 PIT</b></td><td>月營收 / EPS 公告日庫</td><td class='muted'>嚴守 knowledge_date &lt;= 基準日，零前視偏差</td></tr><tr><td><b>籌碼面</b></td><td>FinMind 三大法人與融資融券</td><td class='muted'>自然人主力暫以融資融券＋價量集中度代理，尚未接入券商分點／集保明細</td></tr><tr><td><b>總經與商品</b></td><td>DXY / US10Y / 銅金比 / WTI / BTC</td><td class='muted'>計算跨資產流動性分數與 6 個月資金流向推演</td></tr><tr><td><b>質化題材觀察</b></td><td>ZINIO 先探投資週刊</td><td class='muted'>權重固定 0%，分為總經／地緣／類股／個股四類純質化觀察</td></tr><tr><td><b>模擬單帳本</b></td><td>Shadow Mode 雙軌並跑</td><td class='muted'>同時紀錄主推軌（chip_10_veto_cooldown_combo）與對照軌（chip_10_base），各自冪等追蹤 T+20 績效</td></tr></tbody>
       </table>
     </div>
   </div>
@@ -263,7 +267,7 @@
     <div class="tw">
       <table>
         <thead><tr><th class="num">日期</th><th>版本標籤</th><th>核心里程碑說明</th></tr></thead>
-        <tbody><tr><td class='num'>2026-12-23</td><td><b>v0.6.1-adjusted-prices</b></td><td>修復還原權息與分割因子，重算 10 年多因子回測基準</td></tr><tr><td class='num'>2026-12-23</td><td><b>v0.7.0-walkforward-risk</b></td><td>新增 IS/OOS 切分驗證、MA200 降倉風控與目標勝率／獲利率分析</td></tr><tr><td class='num'>2026-12-23</td><td><b>v0.8.0-chip-factors</b></td><td>回補 15 檔三大法人與融資融券籌碼資料，建置三維度回測與月換手率</td></tr><tr><td class='num'>2026-12-23</td><td><b>v0.8.1-weight-sweep-and-ledger</b></td><td>完成 0%～30% 籌碼權重網格掃描（選出 chip_10）與冪等模擬單帳本</td></tr><tr><td class='num'>2026-12-23</td><td><b>v0.9.0-war-room-panel</b></td><td>戰情版新增 MA200 燈號、今日 Top 5 建議目標與模擬單向前追蹤卡片</td></tr><tr><td class='num'>2026-12-23</td><td><b>v1.0.0-war-room-tabs</b></td><td>升級為三分頁架構（全貌概況／週期分類建議／總經與資金流向）</td></tr><tr><td class='num'>2026-12-23</td><td><b>v1.0.1-market-forecast</b></td><td>新增大盤（0050 Proxy）條件式狀態判讀與 T+1/T+5/T+20/T+60 歷史勝率</td></tr><tr><td class='num'>2026-12-23</td><td><b>v1.0.2-zinio-4cat</b></td><td>將 ZINIO 0% 權重觀察結構化分類為總經、地緣、類股、個股四張卡片</td></tr><tr><td class='num'>2026-12-23</td><td><b>v1.1.0-smart-money-footprints</b></td><td>新增異常新聞日濾網（T+0~T+2 冷卻）與純淨日主力操作痕跡偵測</td></tr><tr><td class='num'>2026-12-23</td><td><b>v1.1.1-arch-doc-tab</b></td><td>新增第 4 分頁「系統架構與版本」，集中呈現資料流、來源與版本紀錄</td></tr></tbody>
+        <tbody><tr><td class='num'>2026-12-23</td><td><b>v0.6.1-adjusted-prices</b></td><td>修復還原權息與分割因子，重算 10 年多因子回測基準</td></tr><tr><td class='num'>2026-12-23</td><td><b>v0.7.0-walkforward-risk</b></td><td>新增 IS/OOS 切分驗證、MA200 降倉風控與目標勝率／獲利率分析</td></tr><tr><td class='num'>2026-12-23</td><td><b>v0.8.0-chip-factors</b></td><td>回補 15 檔三大法人與融資融券籌碼資料，建置三維度回測與月換手率</td></tr><tr><td class='num'>2026-12-23</td><td><b>v0.8.1-weight-sweep-and-ledger</b></td><td>完成 0%～30% 籌碼權重網格掃描（選出 chip_10）與冪等模擬單帳本</td></tr><tr><td class='num'>2026-12-23</td><td><b>v0.9.0-war-room-panel</b></td><td>戰情版新增 MA200 燈號、今日 Top 5 建議目標與模擬單向前追蹤卡片</td></tr><tr><td class='num'>2026-12-23</td><td><b>v1.0.0-war-room-tabs</b></td><td>升級為三分頁架構（全貌概況／週期分類建議／總經與資金流向）</td></tr><tr><td class='num'>2026-12-23</td><td><b>v1.0.1-market-forecast</b></td><td>新增大盤（0050 Proxy）條件式狀態判讀與 T+1/T+5/T+20/T+60 歷史勝率</td></tr><tr><td class='num'>2026-12-23</td><td><b>v1.0.2-zinio-4cat</b></td><td>將 ZINIO 0% 權重觀察結構化分類為總經、地緣、類股、個股四張卡片</td></tr><tr><td class='num'>2026-12-23</td><td><b>v1.1.0-smart-money-footprints</b></td><td>新增異常新聞日濾網（T+0~T+2 冷卻）與純淨日主力操作痕跡偵測</td></tr><tr><td class='num'>2026-12-23</td><td><b>v1.1.1-arch-doc-tab</b></td><td>新增第 4 分頁「系統架構與版本」，集中呈現資料流、來源與版本紀錄</td></tr><tr><td class='num'>2026-12-23</td><td><b>v1.1.2-chip10-footprint-ab</b></td><td>完成 4 組主力痕跡接進 chip_10 之 A/B 研究回測</td></tr><tr><td class='num'>2026-12-23</td><td><b>v1.1.3-veto-cooldown-combo</b></td><td>驗證雙合體策略 5/5 通過嚴格升級門檻（FULL Sharpe 1.449 / OOS 2.083）</td></tr><tr><td class='num'>2026-12-23</td><td><b>v1.2.0-combo-shadow-live</b></td><td>啟動 Shadow Mode 雙軌並跑，將雙合體升為主推策略並同步更新戰情版</td></tr></tbody>
       </table>
     </div>
   </div>
