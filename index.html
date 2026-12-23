@@ -23,6 +23,12 @@
   .tag { display: inline-block; border-radius: 999px; padding: 1px 7px; font-size: 11px; font-weight: 600; }
   .tag-stock { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.28); }
   .tag-etf { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.28); }
+  .tag-risk { background: rgba(248, 113, 113, 0.16); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.30); }
+  .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .tab-btn { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; }
+  .tab-btn.active { background: rgba(56, 189, 248, 0.18); color: #e0f2fe; border-color: var(--accent); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
   .controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   input[type="search"], button { font: inherit; font-size: 13px; padding: 6px 11px; border: 1px solid var(--border); border-radius: 7px; background: #0f172a; color: var(--text); cursor: pointer; }
   input[type="search"]::placeholder { color: var(--muted); }
@@ -58,9 +64,15 @@
 <div class="wrap">
   <div class="card">
     <h2>yt-quant 量化戰情室 <span class="badge">製作 AI：[Gemini]</span> <span class="badge">基準日：2026-12-22</span></h2>
-    <p class="muted">更新時間：2026-12-23 00:35 UTC ｜ 宏觀資金潮汐：<b>48.72 / 100（Neutral）</b>｜DXY 48.56 / US10Y 49.07 / 銅金比 64.00 / BTC 33.26</p>
+    <p class="muted">更新時間：2026-12-23 01:04 UTC ｜ 宏觀資金潮汐：<b>48.72 / 100（Neutral）</b>｜DXY 48.56 / US10Y 49.07 / 銅金比 64.00 / BTC 33.26</p>
     <div class="warn">⚠ 提醒：<b>已套用還原權息與分割因子（Total Return Adjusted）</b>；<b>ZINIO 權重固定 0%</b>（純唯讀觀察）；本頁僅供研究參考，不構成投資建議，亦無自動下單功能。</div>
   </div>
+  <nav class="tab-bar" role="tablist">
+    <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview', this)">全貌概況</button>
+    <button class="tab-btn" data-tab="horizons" onclick="switchTab('horizons', this)">週期分類建議</button>
+    <button class="tab-btn" data-tab="macro" onclick="switchTab('macro', this)">總經與資金流向</button>
+  </nav>
+  <div id="tab-overview" class="tab-panel active">
 
   <div class="card regime-card regime-off">
     <div class="regime-top">
@@ -152,8 +164,36 @@
       </table>
     </div>
   </div>
+  </div>
+  <div id="tab-horizons" class="tab-panel"><div class="card"><div class="muted">週期基準日：2026-12-22 ｜ 成本口徑：股票 ~47.98 bps / ETF ~27.98 bps 來回 ｜ 還原價計算（ZINIO 0%）</div></div><div class="card"><div class="regime-top"><h3>當日（T+0）</h3><span class="badge weight-badge">歷史勝率：28.76% ｜ 平均獲利率：-0.537%</span></div><p class="muted" style="margin:2px 0 10px;">強勢量價動能觀察（參考開盤→收盤，扣成本後回測） ｜ 樣本數：1944</p><div class="tw"><table><thead><tr><th class="num">#</th><th>標的</th><th class="num">參考價位</th><th>操作邏輯摘要</th></tr></thead><tbody><tr><td class='num'>1</td><td><b>2382</b> <span class='cname'>廣達</span> <span class='tag tag-stock'>股票</span></td><td class='num'>286.50</td><td>當日漲跌 +0.35% / 量比 1.68x</td></tr><tr><td class='num'>2</td><td><b>2891</b> <span class='cname'>中信金</span> <span class='tag tag-stock'>股票</span></td><td class='num'>55.10</td><td>當日漲跌 -0.36% / 量比 2.10x</td></tr><tr><td class='num'>3</td><td><b>2881</b> <span class='cname'>富邦金</span> <span class='tag tag-stock'>股票</span></td><td class='num'>128.00</td><td>當日漲跌 +0.00% / 量比 0.86x</td></tr><tr><td class='num'>4</td><td><b>2882</b> <span class='cname'>國泰金</span> <span class='tag tag-stock'>股票</span></td><td class='num'>95.90</td><td>當日漲跌 +0.10% / 量比 0.49x</td></tr></tbody></table></div></div><div class="card"><div class="regime-top"><h3>隔日沖（T+1）</h3><span class="badge weight-badge">歷史勝率：37.99% ｜ 平均獲利率：-0.338%</span></div><p class="muted" style="margin:2px 0 10px;">3日短線動能＋三大法人籌碼延續 ｜ 樣本數：1940</p><div class="tw"><table><thead><tr><th class="num">#</th><th>標的</th><th class="num">參考價位</th><th>操作邏輯摘要</th></tr></thead><tbody><tr><td class='num'>1</td><td><b>2382</b> <span class='cname'>廣達</span> <span class='tag tag-stock'>股票</span></td><td class='num'>286.50</td><td>3日動能 +5.91% / 籌碼Rank 0.98</td></tr><tr><td class='num'>2</td><td><b>2317</b> <span class='cname'>鴻海</span> <span class='tag tag-stock'>股票</span></td><td class='num'>225.50</td><td>3日動能 +4.40% / 籌碼Rank 0.91</td></tr><tr><td class='num'>3</td><td><b>2454</b> <span class='cname'>聯發科</span> <span class='tag tag-stock'>股票</span></td><td class='num'>3730.00</td><td>3日動能 +3.32% / 籌碼Rank 0.75</td></tr><tr><td class='num'>4</td><td><b>2603</b> <span class='cname'>長榮</span> <span class='tag tag-stock'>股票</span></td><td class='num'>259.50</td><td>3日動能 +2.98% / 籌碼Rank 0.71</td></tr></tbody></table></div></div><div class="card"><div class="regime-top"><h3>週（T+5）</h3><span class="badge weight-badge">歷史勝率：48.97% ｜ 平均獲利率：+0.138%</span></div><p class="muted" style="margin:2px 0 10px;">5日波段突破＋技術與籌碼共振 ｜ 樣本數：1936</p><div class="tw"><table><thead><tr><th class="num">#</th><th>標的</th><th class="num">參考價位</th><th>操作邏輯摘要</th></tr></thead><tbody><tr><td class='num'>1</td><td><b>2603</b> <span class='cname'>長榮</span> <span class='tag tag-stock'>股票</span></td><td class='num'>259.50</td><td>5日動能 +5.06% / 技術 1.00 / 籌碼 0.71</td></tr><tr><td class='num'>2</td><td><b>2881</b> <span class='cname'>富邦金</span> <span class='tag tag-stock'>股票</span></td><td class='num'>128.00</td><td>5日動能 +8.94% / 技術 0.87 / 籌碼 0.47</td></tr><tr><td class='num'>3</td><td><b>2882</b> <span class='cname'>國泰金</span> <span class='tag tag-stock'>股票</span></td><td class='num'>95.90</td><td>5日動能 +5.85% / 技術 0.87 / 籌碼 0.39</td></tr><tr><td class='num'>4</td><td><b>2454</b> <span class='cname'>聯發科</span> <span class='tag tag-stock'>股票</span></td><td class='num'>3730.00</td><td>5日動能 +11.18% / 技術 0.37 / 籌碼 0.75</td></tr></tbody></table></div></div><div class="card"><div class="regime-top"><h3>月（T+20）</h3><span class="badge weight-badge">歷史勝率：55.08% ｜ 平均獲利率：+1.092%</span></div><p class="muted" style="margin:2px 0 10px;">核心 chip_10 權重（技術45% / PIT45% / 籌碼10%） ｜ 樣本數：590 ｜ 停利達標率：<b>20.68%</b></p><div class="tw"><table><thead><tr><th class="num">#</th><th>標的</th><th class="num">參考價位</th><th>操作邏輯摘要</th></tr></thead><tbody><tr><td class='num'>1</td><td><b>2603</b> <span class='cname'>長榮</span> <span class='tag tag-stock'>股票</span></td><td class='num'>259.50</td><td>chip_10 (技術 1.00 / PIT 0.73 / 籌碼 0.71)</td></tr><tr><td class='num'>2</td><td><b>2881</b> <span class='cname'>富邦金</span> <span class='tag tag-stock'>股票</span></td><td class='num'>128.00</td><td>chip_10 (技術 0.87 / PIT 0.82 / 籌碼 0.47)</td></tr><tr><td class='num'>3</td><td><b>2330</b> <span class='cname'>台積電</span> <span class='tag tag-stock'>股票</span></td><td class='num'>2145.00</td><td>chip_10 (技術 0.63 / PIT 0.91 / 籌碼 0.23)</td></tr><tr><td class='num'>4</td><td><b>2454</b> <span class='cname'>聯發科</span> <span class='tag tag-stock'>股票</span></td><td class='num'>3730.00</td><td>chip_10 (技術 0.37 / PIT 1.00 / 籌碼 0.75)</td></tr></tbody></table></div></div><div class="card"><div class="regime-top"><h3>長期投資（T+60~T+120）</h3><span class="badge weight-badge">歷史勝率：64.22% ｜ 平均獲利率：+9.326%</span></div><p class="muted" style="margin:2px 0 10px;">PIT 基本面＋趨勢模板中長線核心配置 ｜ 樣本數：464</p><div class="tw"><table><thead><tr><th class="num">#</th><th>標的</th><th class="num">參考價位</th><th>操作邏輯摘要</th></tr></thead><tbody><tr><td class='num'>1</td><td><b>2603</b> <span class='cname'>長榮</span> <span class='tag tag-stock'>股票</span></td><td class='num'>259.50</td><td>PIT基本面 0.73 / 趨勢 1.00 / 60日 +7.0%</td></tr><tr><td class='num'>2</td><td><b>2881</b> <span class='cname'>富邦金</span> <span class='tag tag-stock'>股票</span></td><td class='num'>128.00</td><td>PIT基本面 0.82 / 趨勢 0.87 / 60日 -17.2%</td></tr><tr><td class='num'>3</td><td><b>2330</b> <span class='cname'>台積電</span> <span class='tag tag-stock'>股票</span></td><td class='num'>2145.00</td><td>PIT基本面 0.91 / 趨勢 0.63 / 60日 -12.5%</td></tr><tr><td class='num'>4</td><td><b>2454</b> <span class='cname'>聯發科</span> <span class='tag tag-stock'>股票</span></td><td class='num'>3730.00</td><td>PIT基本面 1.00 / 趨勢 0.37 / 60日 -28.0%</td></tr></tbody></table></div></div></div>
+  <div id="tab-macro" class="tab-panel">
+  <div class="card regime-card regime-na">
+    <div class="regime-top">
+      <div>
+        <div class="muted">總經與跨資產推演時間錨點</div>
+        <div class="regime-title">基準日：2026-12-22 → 半年後推演日：2027-06-22</div>
+      </div>
+      <span class="badge">本頁為量化指標推演，非投資保證</span>
+    </div>
+  </div>
+  <div class="card">
+    <h3>國際金融市場資金流向（股 / 債 / 匯）</h3>
+    <div class="tw"><table><thead><tr><th>資產 / 指標</th><th class="num">目前數值</th><th>目前資金流向</th><th>半年後推演流向</th><th>關鍵觀察條件</th></tr></thead><tbody><tr><td><b>美股 / 台股風險偏好</b><div class='muted'>宏觀流動性分數</div></td><td class='num'>48.72 /100</td><td><span class='tag tag-stock'>中性觀望</span></td><td>區間震盪／等待趨勢確認</td><td class='muted'>目前狀態 Neutral；觀察分數是否突破 60 轉 Risk-On</td></tr><tr><td><b>美元指數 (DXY)</b><div class='muted'>DXY</div></td><td class='num'>106.10</td><td><span class='tag tag-stock'>中性觀望</span></td><td>區間震盪／等待趨勢確認</td><td class='muted'>若 DXY 跌破 103 利多非美資產與台股資金回流</td></tr><tr><td><b>美國 10 年期公債殖利率</b><div class='muted'>US10Y</div></td><td class='num'>5.01 %</td><td><span class='tag tag-stock'>中性觀望</span></td><td>區間震盪／等待趨勢確認</td><td class='muted'>殖利率高於 4.8% 壓抑成長股估值，回落至 4.2% 以下利多債券與科技股</td></tr><tr><td><b>台幣與新興市場外資</b><div class='muted'>USD/TWD</div></td><td class='num'>33.12</td><td><span class='tag tag-stock'>中性觀望</span></td><td>區間震盪／等待趨勢確認</td><td class='muted'>台幣升破 32.0 搭配外資連買，有利大型權值股評價修復</td></tr></tbody></table></div>
+  </div>
+  <div class="card">
+    <h3>商品間資金輪動（Cross-Commodity）</h3>
+    <div class="tw"><table><thead><tr><th>資產 / 指標</th><th class="num">目前數值</th><th>目前資金流向</th><th>半年後推演流向</th><th>關鍵觀察條件</th></tr></thead><tbody><tr><td><b>黃金 (Gold)</b><div class='muted'>避險情緒</div></td><td class='num'>3611.00 USD/oz</td><td><span class='tag tag-risk'>偏空流出</span></td><td>築底修復／中性觀望</td><td class='muted'>避險與央行購金支撐下檔；若景氣轉強則資金部分分流工業金屬</td></tr><tr><td><b>銅 (Copper)</b><div class='muted'>工業需求</div></td><td class='num'>5.45 USD/lb</td><td><span class='tag tag-etf'>偏多流入</span></td><td>維持偏多（留意過熱拉回）</td><td class='muted'>反映 AI 基建與製造業補庫存力道，守穩高檔利多週期股</td></tr><tr><td><b>銅金比 (Cu/Au ×1000)</b><div class='muted'>景氣領先訊號</div></td><td class='num'>1.51</td><td><span class='tag tag-etf'>偏多流入</span></td><td>維持偏多（留意過熱拉回）</td><td class='muted'>銅金比上揚代表資金從避險轉向景氣擴張與風險資產</td></tr><tr><td><b>原油 (WTI)</b><div class='muted'>通膨壓力</div></td><td class='num'>82.18 USD/bbl</td><td><span class='tag tag-etf'>偏多流入</span></td><td>通膨壓力觀察（高檔震盪）</td><td class='muted'>油價突破 85 恐推升通膨預期與長債殖利率</td></tr><tr><td><b>比特幣 (BTC)</b><div class='muted'>全球風險流動性</div></td><td class='num'>45471.00 USD</td><td><span class='tag tag-risk'>偏空流出</span></td><td>築底修復／中性觀望</td><td class='muted'>流動性高貝他指標，若回穩 60 分以上代表風險偏好全面復甦</td></tr></tbody></table></div>
+  </div>
+</div>
 </div>
 <script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+  btn.classList.add('active');
+  var el = document.getElementById('tab-' + id);
+  if (el) el.classList.add('active');
+}
 var mode = 'all';
 function setT(m, btn) {
   mode = m;
